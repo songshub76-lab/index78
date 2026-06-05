@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Meri Pyari Mehak 🌸</title>
+    <style>
+        :root {
+            --primary-color: #ff6584;
+            --secondary-color: #ff8da1;
+            --bg-color: #0f0c1b;
+            --card-bg: rgba(255, 255, 255, 0.08);
+            --card-border: rgba(255, 255, 255, 0.15);
+            --text-color: #ffffff;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            min-height: 100vh;
+            overflow-x: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* Ambient Floating Particles Background */
+        #ambientBg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            z-index: -1;
+            pointer-events: none;
+            overflow: hidden;
+        }
+
+        @keyframes bubbleUp {
+            0% {
+                transform: translateY(10vh) translateX(0) rotate(0deg);
+                opacity: 0;
+            }
+            10% { opacity: 0.8; }
+            90% { opacity: 0.8; }
+            100% {
+                transform: translateY(-110vh) translateX(50px) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        /* Container & Page Architecture */
+        .container {
+            width: 100%;
+            max-width: 650px;
+            padding: 20px;
+            z-index: 10;
+        }
+
+        .page {
+            display: none;
+            animation: fadeIn 0.8s ease-in-out forwards;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+        }
+
+        .page.active {
+            display: flex;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Typography & Common Styles */
+        h1, h2, h3 {
+            color: #fff;
+            text-shadow: 0 0 15px rgba(255, 101, 132, 0.6);
+            margin-bottom: 20px;
+        }
+
+        .urdu-text {
+            font-family: 'Jameel Noori Nastaleeq', 'Noto Nastaliq Urdu', 'Segoe UI', sans-serif;
+            direction: rtl;
+            line-height: 1.8;
+        }
+
+        p {
+            line-height: 1.6;
+            font-size: 1.1rem;
+            color: #f0e6ef;
+        }
+
+        /* Buttons */
+        .btn {
+            background: linear-gradient(45deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            border: none;
+            padding: 14px 35px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(255, 101, 132, 0.4);
+            transition: all 0.3s ease;
+            margin-top: 30px;
+        }
+
+        .btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 8px 25px rgba(255, 101, 132, 0.6);
+        }
+
+        /* Page 1 Specific */
+        .main-title {
+            font-size: 2.5rem;
+            margin-bottom: 40px;
+            letter-spacing: 1px;
+        }
+
+        /* Page 2 Specific: Grid Boxes */
+        .grid-container {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            width: 100%;
+            margin-bottom: 25px;
+        }
+
+        @media (max-width: 480px) {
+            .grid-container { grid-template-columns: 1fr; }
+        }
+
+        .grid-box {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 15px;
+            padding: 15px;
+            font-size: 1.05rem;
+            font-weight: 500;
+            backdrop-filter: blur(5px);
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+            transition: transform 0.3s ease;
+        }
+        
+        .grid-box:hover {
+            transform: translateY(-3px);
+            background: rgba(255, 255, 255, 0.12);
+        }
+
+        .highlight-text {
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin: 15px 0;
+            color: var(--secondary-color);
+        }
+
+        /* Page 3 Specific: Nested Boxes */
+        .compound-box {
+            position: relative;
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 20px;
+            padding: 35px 20px 25px 20px;
+            margin-top: 40px;
+            margin-bottom: 20px;
+            width: 100%;
+            backdrop-filter: blur(5px);
+        }
+
+        .title-tag-box {
+            position: absolute;
+            top: -20px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: linear-gradient(135deg, #ff416c, #ff4b2b);
+            padding: 8px 25px;
+            border-radius: 30px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            white-space: nowrap;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+        }
+
+        .poetry-layout {
+            white-space: pre-line;
+            line-height: 2;
+            font-size: 1.15rem;
+        }
+
+        /* Page 4 Specific */
+        .comparison-intro {
+            font-size: 1.3rem;
+            line-height: 1.8;
+            margin-bottom: 20px;
+        }
+
+        /* Page 5 Specific: Media List */
+        .media-box {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 15px;
+            padding: 15px;
+            margin-bottom: 20px;
+            width: 100%;
+            text-align: center;
+        }
+
+        .media-box p {
+            margin-bottom: 12px;
+            font-weight: 500;
+        }
+
+        .media-link {
+            display: inline-block;
+            color: #4facfe;
+            text-decoration: none;
+            font-size: 0.95rem;
+            word-break: break-all;
+            background: rgba(79, 172, 254, 0.1);
+            padding: 6px 12px;
+            border-radius: 6px;
+            transition: background 0.3s;
+        }
+
+        .media-link:hover {
+            background: rgba(79, 172, 254, 0.25);
+            text-decoration: underline;
+        }
+
+        .standalone-poetry {
+            background: rgba(255, 101, 132, 0.12);
+            border: 1px dashed var(--primary-color);
+            padding: 20px;
+            border-radius: 15px;
+            margin-top: 30px;
+            font-size: 1.3rem;
+            width: 100%;
+        }
+
+        /* Page 6 Specific: Letter */
+        .letter-box {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 25px;
+            padding: 30px;
+            text-align: justify;
+            margin-bottom: 25px;
+            backdrop-filter: blur(10px);
+        }
+
+        .letter-box p {
+            margin-bottom: 20px;
+            text-indent: 10px;
+        }
+
+        .letter-footer {
+            text-align: right;
+            margin-top: 30px;
+            font-size: 1.2rem;
+            font-style: italic;
+            color: var(--secondary-color);
+        }
+
+        /* Page 7 Specific */
+        .love-list {
+            list-style: none;
+            width: 100%;
+        }
+
+        .love-list li {
+            font-size: 1.3rem;
+            font-weight: 600;
+            margin: 15px 0;
+            padding: 10px;
+            background: rgba(255,255,255,0.03);
+            border-radius: 10px;
+            animation: pulse 2s infinite alternate;
+        }
+
+        .thank-you {
+            font-size: 2rem;
+            margin-top: 40px;
+            color: var(--primary-color);
+            text-shadow: 0 0 10px rgba(255,101,132,0.4);
+        }
+
+        @keyframes pulse {
+            from { transform: scale(1); }
+            to { transform: scale(1.02); }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Ambient Particles Layer -->
+    <div id="ambientBg"></div>
+
+    <div class="container">
+
+        <!-- PAGE 1 -->
+        <div id="page1" class="page active">
+            <h1 class="main-title">🌸 MERI PAYARI MEHAK 🌸</h1>
+            <button class="btn" onclick="navigateTo(2)">Open my heart ❤️</button>
+        </div>
+
+        <!-- PAGE 2 -->
+        <div id="page2" class="page">
+            <div class="grid-container">
+                <div class="grid-box">LUQMAN's MEHAK 🫀</div>
+                <div class="grid-box">LUQMAN's SHEHZADI 👸🏻</div>
+                <div class="grid-box">LUQMAN's LIFE 💞</div>
+                <div class="grid-box">LUQMAN's JINRI 👻</div>
+                <div class="grid-box urdu-text">لقمان کا چاند 🌕</div>
+                <div class="grid-box urdu-text">لقمان کی دنیا 🌏</div>
+                <div class="grid-box urdu-text">لقمان کے باغ کا اکلوتا پہول 🌷</div>
+                <div class="grid-box urdu-text">لقمان کا غرور 🤗</div>
+                <div class="grid-box">LUQMAN's HEART ❤️</div>
+                <div class="grid-box">LUQMAN's MEHAKORI ❣️</div>
+            </div>
+            
+            <p class="highlight-text">YOU ARE SO PRECIOUS AND IMPORTANT TO LUQMAN 🪷</p>
+            <p class="highlight-text">YOU ARE TOOOOOO MUCH BEAUTIFUL ❤️ MEHAK 👸🏻</p>
+            
+            <button class="btn" onclick="navigateTo(3)">Next 👉</button>
+        </div>
+
+        <!-- PAGE 3 -->
+        <div id="page3" class="page">
+            <!-- Box 1 -->
+            <div class="compound-box">
+                <div class="title-tag-box urdu-text">میری جان مہک 💖</div>
+                <p class="urdu-text" style="font-size: 1.2rem; text-align: center;">
+                    Ap Meri zindagi ki sab se khobsurat muskurahat ho 🤗 Meri har dua ka hissa ho ❤️ aur mere dil ka sukoon ho 💓 Jab bhi Ap mere saath hoti ho, har din aur bhi haseen lagta hai🤗
+                </p>
+            </div>
+
+            <!-- Box 2 -->
+            <div class="compound-box">
+                <div class="title-tag-box">MERI SHEHZADI MEHAK 👸🏻</div>
+                <p class="poetry-layout" style="text-align: center; font-weight: 500;">
+                    <span style="color: var(--secondary-color); font-weight: bold;">To Arz Hai</span>
+                    Ap Khoobsurat Jaise Chaand Lagti Ho
+                    Ap Nadaan Par Pyaari Behisaab Lagti Ho
+                    Ye Kaanch Ka Tukda (Aaina) Kya Bataayega Ap ko Ap ki Khoobsurti
+                    Zara Meri Aankhon Se Poochho
+                    Ap Kitni Laajawaab Lagti Ho 👸🏻🪷
+                </p>
+            </div>
+
+            <!-- Box 3 -->
+            <div class="compound-box">
+                <div class="title-tag-box urdu-text">میری سکونِ قلب مہک 🥰💗</div>
+                <p class="urdu-text" style="font-size: 1.25rem; text-align: center;">
+                    سنو سکون قلب 💗 میرے پاس کبھی کوئی اتنی قیمتی ، نایاب اور خاص چیز تھی ہی نہیں جس سے تمہیں تشبیح دوں تم بس خود میں اکلوتے ہو، بہت قیمتی ، بہت نایاب ، بہت خاص ہو 🤗👸🏻
+                </p>
+            </div>
+
+            <!-- Box 4 -->
+            <div class="compound-box">
+                <div class="title-tag-box">MERI MEHAK JINRI</div>
+                <p class="poetry-layout" style="text-align: center;">
+                    Duniya dhoondti firti hai Samandar me sukoon apna,
+                    Hum Ap ki in aankhon me Doobne ko tayaar baithe hain 👸🏻👀
+                    
+                    Ab kisi aur chehre ko Dekhne ki hasrat hi kahan,
+                    Jab se Ap ko dekha hai, Dil ka aaina saaf kar baithe hain 🌕👸🏻
+                </p>
+            </div>
+
+            <button class="btn" onclick="navigateTo(4)">Next 👉</button>
+        </div>
+
+        <!-- PAGE 4 -->
+        <div id="page4" class="page">
+            <div class="compound-box" style="padding: 30px 20px;">
+                <p class="comparison-intro">
+                    I can't explain your beauty but I am just comparing also there is no comparison of you but I am just telling you by some beautiful things 🤷🏻
+                </p>
+                <h2 style="color: var(--secondary-color); margin: 15px 0;">You are Soooooo beautiful ❤️</h2>
+                <h3 style="font-weight: 400;">No one is like you ✨</h3>
+            </div>
+            
+            <p style="font-size: 1.4rem; font-weight: bold; margin-top: 20px;">See how beautiful you are 👇</p>
+            <button class="btn" onclick="navigateTo(5)">Next 👉</button>
+        </div>
+
+        <!-- PAGE 5 -->
+        <div id="page5" class="page">
+            <h2>You are more beautiful... ✨</h2>
+            
+            <div class="media-box">
+                <p>If you were a bird, you would be more beautiful than this 🦜</p>
+                <a href="https://share.google/3lx8WjOnwdzw1kJZ9" target="_blank" class="media-link">https://share.google/3lx8WjOnwdzw1kJZ9</a>
+            </div>
+
+            <div class="media-box">
+                <p>If you were a place, you would be more peaceful than this ⛰️</p>
+                <a href="https://share.google/GTK4iL0Qb97PCYaFT" target="_blank" class="media-link">https://share.google/GTK4iL0Qb97PCYaFT</a>
+            </div>
+
+            <div class="media-box">
+                <p>If you were a fish, you would be more attractive than this 🐠</p>
+                <a href="https://share.google/WciHtd4ozc9NvpO7C" target="_blank" class="media-link">https://share.google/WciHtd4ozc9NvpO7C</a>
+            </div>
+
+            <div class="media-box">
+                <p>If you were a peacock, your beauty would be more colorful than this 🦚</p>
+                <a href="https://share.google/gLSydagKNEjzftoIv" target="_blank" class="media-link">https://share.google/gLSydagKNEjzftoIv</a>
+            </div>
+
+            <div class="media-box">
+                <p>If your humbleness can be described as 🌸</p>
+                <a href="https://share.google/1YZCVnFcs6Ai4y0ZQ" target="_blank" class="media-link">https://share.google/1YZCVnFcs6Ai4y0ZQ</a>
+            </div>
+
+            <div class="media-box">
+                <p>If you were an animal, you would be more attractive than this 🦌</p>
+                <a href="https://share.google/XpDgtKNXVHkTdfeuu" target="_blank" class="media-link">https://share.google/XpDgtKNXVHkTdfeuu</a>
+            </div>
+
+            <!-- Poetry Box -->
+            <div class="standalone-poetry urdu-text">
+                جانے کس خوشبو سے بنایا ہے اس خدا نے تجھے جو مہک ہے وہ تیری تصاویروں سے بھی آتی ہے 🪷🌕
+            </div>
+
+            <button class="btn" onclick="navigateTo(6)">Next 👉</button>
+        </div>
+
+        <!-- PAGE 6 -->
+        <div id="page6" class="page">
+            <h2>🌸 Meri Pyari Mehak 🌸</h2>
+            
+            <div class="letter-box">
+                <p>Mehak, ap bohat pyari ho. Itni pyari ke kabhi kabhi mujhe lagta hai ke lafz ap ki tareef karne ke liye kaafi hi nahi hain. Ap ki muskurahat mere din ka sab se khoobsurat hissa hai, aur ap ka khayal mere dil ko har waqt sukoon deta hai✨</p>
+                
+                <p>Mehak, ap sirf meri biwi nahi ho, balke meri sab se achi dost, mera sukoon, meri khushi aur meri zindagi ka sab se haseen hissa ho. Jab ap hans deti ho to lagta hai jaise sari duniya khoobsurat ho gayi ho. Aur jab ap udaas hoti ho to dil chahta hai ke ap ki har pareshani mujh tak aa jaye aur ap hamesha muskurati raho💞</p>
+                
+                <p>Main chahta hoon ke ap hamesha ye jano ke ap mere liye kitni qeemti ho. Ap ki ehmiyat ko main lafzon mein bayan nahi kar sakta. Ap mere dil ki dharkanon mein basti ho, meri duaoon mein rehti ho aur mere har khoobsurat khayal ka markaz ho👸🏻🫀</p>
+                
+                <p>Shukriya meri zindagi mein aane ke liye, meri khushiyon ka hissa banne ke liye, aur mujhe itni mohabbat dene ke liye. Main wada karta hoon ke har guzarte din ke saath ap ko aur zyada izzat, mohabbat aur khushi dene ki koshish karta rahunga.</p>
+                
+                <div class="letter-footer">
+                    I Love You Meri Mehak ❤️<br><br>
+                    Forever Yours,<br>
+                    Luqman 🧎🏻‍➡️🌷👸🏻
+                </div>
+            </div>
+
+            <button class="btn" onclick="navigateTo(7)">Next 👉</button>
+        </div>
+
+        <!-- PAGE 7 -->
+        <div id="page7" class="page">
+            <ul class="love-list">
+                <li>I Love You So Much Meri Shehzadi 👸🏻</li>
+                <li>I Love You So Much Meri Mehak 🫂</li>
+                <li>I Love You So Much Meri Jinri 🫀</li>
+                <li>I Love You So Much Meri Mehakori 💓</li>
+                <li>I Love You So Much Meri Mehakuuu 🥰</li>
+                <li>I Love You So Much Meri Jaaaaanu 🫀</li>
+                <li>I Love You So Soooooooo So Much 🌷🫂👸🏻</li>
+            </ul>
+            
+            <h2 class="thank-you">Thank Youuuuuuuu Shehzadi 🙏🏻</h2>
+        </div>
+
+    </div>
+
+    <script>
+        // Page Navigation Logic
+        function navigateTo(pageNumber) {
+            // Hide all pages
+            const pages = document.querySelectorAll('.page');
+            pages.forEach(page => page.classList.remove('active'));
+            
+            // Show the targeted page
+            const targetPage = document.getElementById(`page${pageNumber}`);
+            if(targetPage) {
+                targetPage.classList.add('active');
+                // Scroll back to top smoothly on page change
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+        }
+
+        // Fixed Ambient Floating Elements Function
+        function createFloatingElement() {
+            const ambientBg = document.getElementById('ambientBg');
+            if(!ambientBg) return;
+            
+            const element = document.createElement('div');
+            const icons = ['❤️', '💖', '✨', '🌸', '💕', '👑', '🌷', '🌕', '🫀', '🪷'];
+            
+            element.innerHTML = icons[Math.floor(Math.random() * icons.length)];
+            element.style.position = 'absolute';
+            element.style.left = Math.random() * 100 + 'vw';
+            element.style.bottom = '-50px'; /* Starts fully below screen */
+            element.style.fontSize = (Math.random() * 18 + 14) + 'px';
+            element.style.animation = `bubbleUp ${Math.random() * 3 + 4}s ease-in forwards`;
+            element.style.opacity = '0';
+            
+            ambientBg.appendChild(element);
+            
+            // Fixed timeout duration to match maximum animation time (4 + 3 = 7s)
+            setTimeout(() => {
+                element.remove();
+            }, 7000);
+        }
+
+        // Background particles spawn trigger
+        setInterval(createFloatingElement, 700);
+    </script>
+</body>
+</html>
